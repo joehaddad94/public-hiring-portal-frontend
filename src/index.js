@@ -1,5 +1,5 @@
 import React from "react";
-import ReactDOM from "react-dom/client";
+import ReactDOM from "react-dom";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import App from "./App";
 import "./lib/styles/index.css";
@@ -26,11 +26,20 @@ const Theme = createTheme({
   },
 });
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(
+// const root = ReactDOM.createRoot(document.getElementById("root"));
+// root.render(
+//   <BrowserRouter>
+//     <ThemeProvider theme={Theme}>
+//       <App />
+//     </ThemeProvider>
+//   </BrowserRouter>
+// );
+
+ReactDOM.render(
   <BrowserRouter>
     <ThemeProvider theme={Theme}>
       <App />
     </ThemeProvider>
-  </BrowserRouter>
+  </BrowserRouter>,
+  document.getElementById("root")
 );
