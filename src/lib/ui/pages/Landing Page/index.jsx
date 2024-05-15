@@ -1,5 +1,11 @@
+import Navbar from "../../base/Navbar";
+
 const LandingPage = () => {
-  return <div>Landing Page</div>;
+  return (
+    <div>
+      <Navbar />
+    </div>
+  );
 };
 
 export default LandingPage;
