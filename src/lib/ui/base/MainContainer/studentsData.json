@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "John Doe",
+    "title": "Full Stack Developer",
+    "projectDescription": "A web application for managing tasks.",
+    "github": "https://github.com/johndoe",
+    "youtubeId": "dQw4w9WgXcQ",
+    "coverImage": "https://via.placeholder.com/150",
+    "pdf": "https://example.com/resume.pdf",
+    "calendly": "https://calendly.com/johndoe",
+    "projectURL": "https://example.com/project",
+    "favoriteBy": ["user1", "user2"],
+    "avatarImage": "https://via.placeholder.com/100",
+    "projectTypes": ["Web Development", "Task Management"],
+    "bootcamp": "FSW"
+  },
+  {
+    "id": 2,
+    "name": "Jane Smith",
+    "title": "UI/UX Designer",
+    "projectDescription": "A mobile app for tracking fitness activities.",
+    "github": "https://github.com/janesmith",
+    "youtubeId": "eYq7WapuDLU",
+    "coverImage": "https://via.placeholder.com/150",
+    "pdf": "https://example.com/resume.pdf",
+    "calendly": "https://calendly.com/janesmith",
+    "projectURL": "https://example.com/project",
+    "favoriteBy": ["user3", "user4"],
+    "avatarImage": "https://via.placeholder.com/100",
+    "projectTypes": ["Mobile Development", "Fitness Tracking"],
+    "bootcamp": "UIX"
+  },
+  {
+    "id": 3,
+    "name": "Michael Johnson",
+    "title": "Data Scientist",
+    "projectDescription": "A machine learning model for predicting sales.",
+    "github": "https://github.com/michaeljohnson",
+    "youtubeId": "ZxjzQ-WaSgc",
+    "coverImage": "https://via.placeholder.com/150",
+    "pdf": "https://example.com/resume.pdf",
+    "calendly": "https://calendly.com/michaeljohnson",
+    "projectURL": "https://example.com/project",
+    "favoriteBy": ["user5", "user6"],
+    "avatarImage": "https://via.placeholder.com/100",
+    "projectTypes": ["Machine Learning", "Sales Prediction"],
+    "bootcamp": "FSD"
+  }
+]

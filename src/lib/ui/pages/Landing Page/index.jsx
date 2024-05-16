@@ -1,4 +1,4 @@
-import FiltersContainer from "../../base/FiltersContainer";
+import MainContainer from "../../base/MainContainer";
 import Navbar from "../../base/Navbar";
 import "./style.scss";
 
@@ -6,11 +6,7 @@ const LandingPage = () => {
   return (
     <div>
       <Navbar />
-      <div className="hiring-portal-container">
-        <div className="hiring-portal-wrapper">
-          <FiltersContainer isBlurred={true} />
-        </div>
-      </div>
+      <MainContainer isBlurred={true} />
     </div>
   );
 };

@@ -1,5 +1,26 @@
 @import "../../../styles/color.scss";
 
+.hiring-portal-container {
+  min-height: 100vh;
+  padding: 5px 13vw 2% 10vw;
+  background: #f1f2f3;
+  max-width: 1600px;
+  margin: auto;
+
+  @media screen and (max-width: 768px) {
+    padding: 5px 6vw 2% 6vw;
+  }
+  @media screen and (max-width: 500px) {
+    padding: 5px 4vw 2% 4vw;
+  }
+}
+
+.hiring-portal-wrapper {
+  background: #f1f2f3;
+  position: relative;
+  z-index: 1;
+}
+
 .hiring-portal-upper-section-details {
   background: rgb(230, 230, 230);
   padding: 20px;
