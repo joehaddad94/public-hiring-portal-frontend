@@ -4,7 +4,7 @@ import { createTheme, ThemeProvider } from "@mui/material/styles";
 import App from "./App";
 import "./lib/styles/index.css";
 import { BrowserRouter } from "react-router-dom";
-import { SE_LIGHT_GREY, SE_GREEN } from ".//lib/styles/color";
+import { SE_LIGHT_GREY, SE_GREEN } from "./lib/styles/color";
 
 const Theme = createTheme({
   palette: {

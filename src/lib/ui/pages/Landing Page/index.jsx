@@ -8,7 +8,7 @@ const LandingPage = () => {
       <Navbar />
       <div className="hiring-portal-container">
         <div className="hiring-portal-wrapper">
-          <FiltersContainer />
+          <FiltersContainer isBlurred={true} />
         </div>
       </div>
     </div>

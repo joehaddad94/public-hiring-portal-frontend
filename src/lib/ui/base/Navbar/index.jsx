@@ -11,9 +11,8 @@ const Navbar = () => {
       <a href="https://sefactory.io/">
         <img className={"logo"} src={Logo} alt="logo" />
       </a>
-      <Stack flexDirection="row" alignItems="stretch" mt={"-7px"}>
+      <Stack flexDirection="row" alignItems="stretch">
         <BootcampSelect />
-        {/* <LogoutButton /> */}
       </Stack>
     </nav>
   );
