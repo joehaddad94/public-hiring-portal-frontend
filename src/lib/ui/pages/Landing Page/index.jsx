@@ -1,3 +1,4 @@
+import Footer from "../../base/Footer";
 import MainContainer from "../../base/MainContainer";
 import Navbar from "../../base/Navbar";
 import "./style.scss";
@@ -7,6 +8,7 @@ const LandingPage = () => {
     <div>
       <Navbar />
       <MainContainer isBlurred={true} />
+      <Footer />
     </div>
   );
 };

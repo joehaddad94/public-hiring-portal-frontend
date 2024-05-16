@@ -16,6 +16,7 @@ import {
 import { SE_GREY, SE_MID_GREY } from "../../../styles/color";
 import CustomButton from "../CustomButton";
 import SEButton from "../SEButton";
+import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import "./style.scss";
 
 const HiringCard = ({
@@ -38,6 +39,7 @@ const HiringCard = ({
   const theme = useTheme();
   const isSM = useMediaQuery(theme.breakpoints.down("sm"));
   const isMD = useMediaQuery(theme.breakpoints.down("md"));
+  const optionsIcon = useRef(null);
 
   const bootcampColor = useMemo(() => {
     switch (bootcamp) {
@@ -73,6 +75,11 @@ const HiringCard = ({
   const projectTypeHandle = () => {
     return projectTypes.join(" & ");
   };
+
+  const flipCard = useCallback((e) => {
+    setOpen(true);
+    e.stopPropagation();
+  }, []);
 
   return (
     <div
@@ -200,8 +207,57 @@ const HiringCard = ({
                 Book Interview
               </SEButton>
             </Grid>
+            <Grid
+              item
+              xs={12}
+              sm={12}
+              md={bootcamp === "FSD" ? 6 : 12}
+              lg={bootcamp === "FSD" ? 6 : 12}
+            >
+              <SEButton
+                variant={"contained"}
+                color={"secondary"}
+                disableElevation
+                sx={{
+                  height: "40px",
+                  backgroundColor: SE_GREY,
+                  color: "white",
+                }}
+                fullWidth
+                href={bootcamp === "UIX" ? projectURL : github}
+                target="_blank"
+              >
+                {bootcamp === "UIX" ? "View Project" : "View Github"}
+              </SEButton>
+            </Grid>
+            {bootcamp === "FSD" && (
+              <Grid item xs={12} sm={12} md={6} lg={6}>
+                <SEButton
+                  variant={"contained"}
+                  color={"secondary"}
+                  disableElevation
+                  sx={{
+                    height: "40px",
+                    backgroundColor: SE_GREY,
+                    color: "white",
+                  }}
+                  fullWidth
+                  href={projectURL}
+                  target="_blank"
+                >
+                  Live Project
+                </SEButton>
+              </Grid>
+            )}
           </Grid>
         </div>
+      </div>
+      <div className={`hiring-card-flip ${open && "flip-none"}`}>
+        <MoreHorizIcon
+          ref={optionsIcon}
+          onClick={(e) => flipCard(e)}
+          sx={{ color: "#A5A6A9" }}
+        />
       </div>
     </div>
   );

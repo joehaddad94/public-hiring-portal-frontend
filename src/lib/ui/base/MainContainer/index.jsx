@@ -25,6 +25,7 @@ const MainContainer = ({ isBlurred }) => {
   const [bootcamp, setBootcamp] = useState();
   const [openOverlay, setOpenOverlay] = useState(-1);
   const [transform, setTransform] = useState({ x: 0, y: 0 });
+  const [filteredStudents, setFilteredStudents] = useState([]);
 
   const theme = useTheme();
   const isSmall = useMediaQuery(theme.breakpoints.down("md"));
@@ -46,7 +47,15 @@ const MainContainer = ({ isBlurred }) => {
 
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
-    setBootcamp(queryParams.get("bootcamp"));
+    const selectedBootcamp = queryParams.get("bootcamp");
+    console.log("🚀 ~ useEffect ~ selectedBootcamp:", selectedBootcamp);
+    setBootcamp(selectedBootcamp);
+
+    const filtered = studentsData.filter(
+      (student) => student.bootcamp === selectedBootcamp
+    );
+    console.log("🚀 ~ useEffect ~ filtered:", filtered);
+    setFilteredStudents(filtered);
   }, [location]);
 
   return (
@@ -217,8 +226,11 @@ const MainContainer = ({ isBlurred }) => {
           className={`card-overlay ${openOverlay !== -1 && "open"}`}
         />
         <Grid container spacing={isSM ? 0 : isSmall ? 2 : 5} my={3}>
-          {studentsData.map((props, index) => {
-            console.log(studentsData);
+          {filteredStudents.map((props, index) => {
+            console.log(
+              "🚀 ~ {filteredStudents.map ~ filteredStudents:",
+              filteredStudents
+            );
             return (
               <Grid
                 sx={{
