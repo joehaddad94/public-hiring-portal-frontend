@@ -34,6 +34,7 @@ const HiringCard = ({
   favoriteBy,
   avatarImage,
   projectTypes,
+  isBlurred,
 }) => {
   const [open, setOpen] = useState(false);
   const theme = useTheme();
@@ -83,7 +84,9 @@ const HiringCard = ({
 
   return (
     <div
-      className={`hiring-card-main-container hiring-card-main-container-${bootcamp?.toLowerCase()}`}
+      className={`hiring-card-main-container hiring-card-main-container-${bootcamp?.toLowerCase()} ${
+        isBlurred ? "blurred" : ""
+      }`}
       onMouseOver={(e) => {
         if (!("ontouchstart" in window)) {
           setOpen(true);
