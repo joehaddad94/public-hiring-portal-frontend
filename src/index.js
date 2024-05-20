@@ -2,9 +2,11 @@ import React from "react";
 import ReactDOM from "react-dom";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import App from "./App";
-import "./lib/styles/index.css";
+import "./lib/styles/index.scss";
 import { BrowserRouter } from "react-router-dom";
 import { SE_LIGHT_GREY, SE_GREEN } from "./lib/styles/color";
+import { ModalProvider } from "mui-modal-provider";
+import { CssBaseline } from "@mui/material";
 
 const Theme = createTheme({
   palette: {
@@ -38,7 +40,11 @@ const Theme = createTheme({
 ReactDOM.render(
   <BrowserRouter>
     <ThemeProvider theme={Theme}>
-      <App />
+      <CssBaseline>
+        <ModalProvider>
+          <App />
+        </ModalProvider>
+      </CssBaseline>
     </ThemeProvider>
   </BrowserRouter>,
   document.getElementById("root")

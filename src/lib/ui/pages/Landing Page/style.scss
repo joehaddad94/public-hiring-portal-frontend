@@ -1,4 +1,5 @@
+@import "../../../styles/color.scss";
+
 .main-wrapper {
-  max-width: 1600px;
-  margin: auto;
+  background-color: $se-light-background-grey;
 }

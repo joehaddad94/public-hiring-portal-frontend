@@ -5,8 +5,8 @@ import "./style.scss";
 
 const LandingPage = () => {
   return (
-    <div>
-      <div className="main-wrapper">
+    <div className="main-wrapper">
+      <div>
         <Navbar />
         <MainContainer isFilterBlurred={true} />
       </div>

@@ -61,6 +61,11 @@ const HiringCard = ({
     }
   }, [bootcamp]);
 
+  const flipCard = useCallback((e) => {
+    setOpen(true);
+    e.stopPropagation();
+  }, []);
+
   const handleClick = (e, skipCheck, pressedOn) => {
     console.log("clicked");
     if (
@@ -80,17 +85,19 @@ const HiringCard = ({
           modal.hide();
         },
       });
+      console.log("🚀 ~ handleClick ~ bootcamp:", bootcamp);
+      console.log("🚀 ~ handleClick ~ projectURL:", projectURL);
+      console.log("🚀 ~ handleClick ~ pdf:", pdf);
+      console.log("🚀 ~ handleClick ~ github:", github);
+      console.log("🚀 ~ handleClick ~ name:", name);
+      console.log("🚀 ~ handleClick ~ youtubeId:", youtubeId);
+      console.log("🚀 ~ handleClick ~ calendly:", calendly);
     }
   };
 
   const projectTypeHandle = () => {
     return projectTypes.join(" & ");
   };
-
-  const flipCard = useCallback((e) => {
-    setOpen(true);
-    e.stopPropagation();
-  }, []);
 
   return (
     <div
