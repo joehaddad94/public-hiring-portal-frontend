@@ -59,8 +59,8 @@ const MainContainer = ({ isFilterBlurred }) => {
   }, [location]);
 
   return (
-    <div className="hiring-portal-container">
-      <div className="hiring-portal-wrapper">
+    <div className="hiring-portal-wrapper">
+      <div className="hiring-portal-container">
         <div
           className={`hiring-portal-filters-container ${bootcamp?.toLowerCase()}-container`}
           style={{ width: "100%" }}
@@ -146,20 +146,21 @@ const MainContainer = ({ isFilterBlurred }) => {
                   reset all
                 </Typography>
               </Stack>
-              <div className="flex">
+              <div className="filter-by-container">
                 <div
                   style={{
-                    width: !isSmall ? "50%" : "100%",
-                    flexBasis: !isSmall ? "50%" : "100%",
+                    width: !isSmall ? "49%" : "100%",
+                    flexBasis: !isSmall ? "49%" : "100%",
+                    padding: !isSmall ? "0 0 0 10px" : "5px 0",
+                    marginTop: !isSmall ? 0 : 20,
                   }}
-                  className="flex"
                 >
                   <SelectInput label="Project Type" />
                 </div>
                 <div
                   style={{
-                    width: !isSmall ? "50%" : "100%",
-                    flexBasis: !isSmall ? "50%" : "100%",
+                    width: !isSmall ? "49%" : "100%",
+                    flexBasis: !isSmall ? "49%" : "100%",
                     padding: !isSmall ? "0 0 0 10px" : "5px 0",
                     marginTop: !isSmall ? 0 : 20,
                   }}
@@ -227,12 +228,9 @@ const MainContainer = ({ isFilterBlurred }) => {
           }}
           className={`card-overlay ${openOverlay !== -1 && "open"}`}
         />
+        {/* <Grid container spacing={isSM ? 0 : isSmall ? 2 : 5} my={3}> */}
         <Grid container spacing={isSM ? 0 : isSmall ? 2 : 5} my={3}>
           {filteredStudents.map((props, index) => {
-            console.log(
-              "🚀 ~ {filteredStudents.map ~ filteredStudents:",
-              filteredStudents
-            );
             return (
               <Grid
                 sx={{

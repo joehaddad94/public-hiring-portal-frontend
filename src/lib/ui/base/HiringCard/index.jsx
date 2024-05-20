@@ -14,6 +14,8 @@ import {
   Stack,
 } from "@mui/material";
 import { useModal } from "mui-modal-provider";
+// import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+// import FavoriteIcon from "@mui/icons-material/Favorite";
 import HiringDialog from "../HiringDialog";
 import { SE_GREY, SE_MID_GREY } from "../../../styles/color";
 import CustomButton from "../CustomButton";
@@ -40,6 +42,7 @@ const HiringCard = ({
 }) => {
   const [open, setOpen] = useState(false);
   const theme = useTheme();
+  // const [isFavorite, setIsFavorite] = useState();
   const isSM = useMediaQuery(theme.breakpoints.down("sm"));
   const isMD = useMediaQuery(theme.breakpoints.down("md"));
   const optionsIcon = useRef(null);
@@ -51,6 +54,8 @@ const HiringCard = ({
         return "primary";
       case "FSD":
         return "fsd";
+      case "UIX":
+        return "uix";
       default:
         return "primary";
     }
@@ -111,6 +116,28 @@ const HiringCard = ({
         }
       }}
     >
+      {/* <div
+        className={"hiring-card-favorite"}
+        // onClick={(e) => toggleIsFavorite(e)}
+      >
+        {isFavorite ? (
+          <FavoriteIcon
+            sx={{
+              width: "27px",
+              height: "27px",
+              color: theme.palette[bootcampColor].main,
+            }}
+          />
+        ) : (
+          <FavoriteBorderIcon
+            sx={{
+              width: "27px",
+              height: "27px",
+              color: theme.palette[bootcampColor].main,
+            }}
+          />
+        )}
+      </div> */}
       <div className={"hiring-card-container hiring-card-container"}>
         <div
           className={"hiring-card-image-container hiring-card-image-container"}
@@ -211,6 +238,7 @@ const HiringCard = ({
                   overflow: "hidden",
                   whiteSpace: "nowrap",
                 }}
+                isDisabled={true}
               >
                 Book Interview
               </SEButton>
@@ -234,6 +262,7 @@ const HiringCard = ({
                 fullWidth
                 href={bootcamp === "UIX" ? projectURL : github}
                 target="_blank"
+                isDisabled={true}
               >
                 {bootcamp === "UIX" ? "View Project" : "View Github"}
               </SEButton>
@@ -252,6 +281,7 @@ const HiringCard = ({
                   fullWidth
                   href={projectURL}
                   target="_blank"
+                  isDisabled={true}
                 >
                   Live Project
                 </SEButton>
