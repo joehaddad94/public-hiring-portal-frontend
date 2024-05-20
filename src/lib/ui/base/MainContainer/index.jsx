@@ -8,7 +8,7 @@ import {
   Stack,
   useMediaQuery,
 } from "@mui/material";
-import portalData from "./portal-data";
+import portalData from "../../../utils/constants/portal-data";
 
 import CustomButton from "../CustomButton";
 
@@ -16,9 +16,9 @@ import "./style.scss";
 import "./border.scss";
 import SelectInput from "../SelectInput";
 import HiringCard from "../HiringCard";
-import studentsData from "./studentsData.json";
+import studentsData from "../../../utils/constants/studentsData.json";
 
-const MainContainer = ({ isBlurred }) => {
+const MainContainer = ({ isFilterBlurred }) => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
 
@@ -118,7 +118,9 @@ const MainContainer = ({ isBlurred }) => {
               <span style={{ marginRight: "7px" }}>//</span>{" "}
               {portalData[bootcamp]?.below_title}
             </Typography>
-            <div className={`filters-wrapper ${isBlurred ? "blurred" : ""}`}>
+            <div
+              className={`filters-wrapper ${isFilterBlurred ? "blurred" : ""}`}
+            >
               <Stack
                 my={2}
                 flexDirection="row"

@@ -7,7 +7,7 @@ const LandingPage = () => {
   return (
     <div>
       <Navbar />
-      <MainContainer isBlurred={true} />
+      <MainContainer isFilterBlurred={true} />
       <Footer />
     </div>
   );
