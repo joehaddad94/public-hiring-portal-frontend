@@ -2,7 +2,6 @@ import React from "react";
 import { Stack } from "@mui/material";
 import Logo from "../../../../assets/logos/SEF_logo_text.svg";
 import "./style.scss";
-// import LogoutButton from "../ui-components/LogoutButton";
 import BootcampSelect from "../BootcampSelect";
 
 const Navbar = () => {

@@ -9,9 +9,7 @@ import {
   useMediaQuery,
 } from "@mui/material";
 import portalData from "../../../utils/constants/portal-data";
-
 import CustomButton from "../CustomButton";
-
 import "./style.scss";
 import "./border.scss";
 import SelectInput from "../SelectInput";
@@ -48,13 +46,11 @@ const MainContainer = ({ isFilterBlurred }) => {
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
     const selectedBootcamp = queryParams.get("bootcamp");
-    console.log("🚀 ~ useEffect ~ selectedBootcamp:", selectedBootcamp);
     setBootcamp(selectedBootcamp);
 
     const filtered = studentsData.filter(
       (student) => student.bootcamp === selectedBootcamp
     );
-    console.log("🚀 ~ useEffect ~ filtered:", filtered);
     setFilteredStudents(filtered);
   }, [location]);
 
@@ -228,7 +224,6 @@ const MainContainer = ({ isFilterBlurred }) => {
           }}
           className={`card-overlay ${openOverlay !== -1 && "open"}`}
         />
-        {/* <Grid container spacing={isSM ? 0 : isSmall ? 2 : 5} my={3}> */}
         <Grid container spacing={isSM ? 0 : isSmall ? 2 : 5} my={3}>
           {filteredStudents.map((props, index) => {
             return (

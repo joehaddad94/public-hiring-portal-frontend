@@ -1,10 +1,4 @@
-import React, {
-  useState,
-  useRef,
-  useMemo,
-  useCallback,
-  useEffect,
-} from "react";
+import React, { useState, useRef, useMemo, useCallback } from "react";
 import {
   Grid,
   Typography,
@@ -14,8 +8,6 @@ import {
   Stack,
 } from "@mui/material";
 import { useModal } from "mui-modal-provider";
-// import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-// import FavoriteIcon from "@mui/icons-material/Favorite";
 import HiringDialog from "../HiringDialog";
 import { SE_GREY, SE_MID_GREY } from "../../../styles/color";
 import CustomButton from "../CustomButton";
@@ -42,7 +34,6 @@ const HiringCard = ({
 }) => {
   const [open, setOpen] = useState(false);
   const theme = useTheme();
-  // const [isFavorite, setIsFavorite] = useState();
   const isSM = useMediaQuery(theme.breakpoints.down("sm"));
   const isMD = useMediaQuery(theme.breakpoints.down("md"));
   const optionsIcon = useRef(null);
@@ -67,12 +58,10 @@ const HiringCard = ({
   }, []);
 
   const handleClick = (e, skipCheck, pressedOn) => {
-    console.log("clicked");
     if (
       skipCheck ||
       !["a", "button", "svg", "path"].includes(e.target.localName)
     ) {
-      console.log("entered");
       const modal = showModal(HiringDialog, {
         calendly,
         youtubeId,
@@ -85,13 +74,6 @@ const HiringCard = ({
           modal.hide();
         },
       });
-      console.log("🚀 ~ handleClick ~ bootcamp:", bootcamp);
-      console.log("🚀 ~ handleClick ~ projectURL:", projectURL);
-      console.log("🚀 ~ handleClick ~ pdf:", pdf);
-      console.log("🚀 ~ handleClick ~ github:", github);
-      console.log("🚀 ~ handleClick ~ name:", name);
-      console.log("🚀 ~ handleClick ~ youtubeId:", youtubeId);
-      console.log("🚀 ~ handleClick ~ calendly:", calendly);
     }
   };
 
@@ -123,28 +105,6 @@ const HiringCard = ({
         }
       }}
     >
-      {/* <div
-        className={"hiring-card-favorite"}
-        // onClick={(e) => toggleIsFavorite(e)}
-      >
-        {isFavorite ? (
-          <FavoriteIcon
-            sx={{
-              width: "27px",
-              height: "27px",
-              color: theme.palette[bootcampColor].main,
-            }}
-          />
-        ) : (
-          <FavoriteBorderIcon
-            sx={{
-              width: "27px",
-              height: "27px",
-              color: theme.palette[bootcampColor].main,
-            }}
-          />
-        )}
-      </div> */}
       <div className={"hiring-card-container hiring-card-container"}>
         <div
           className={"hiring-card-image-container hiring-card-image-container"}
