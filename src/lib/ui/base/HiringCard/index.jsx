@@ -13,6 +13,8 @@ import {
   Avatar,
   Stack,
 } from "@mui/material";
+import { useModal } from "mui-modal-provider";
+import HiringDialog from "../HiringDialog";
 import { SE_GREY, SE_MID_GREY } from "../../../styles/color";
 import CustomButton from "../CustomButton";
 import SEButton from "../SEButton";
@@ -40,6 +42,7 @@ const HiringCard = ({
   const isSM = useMediaQuery(theme.breakpoints.down("sm"));
   const isMD = useMediaQuery(theme.breakpoints.down("md"));
   const optionsIcon = useRef(null);
+  const { showModal } = useModal();
 
   const bootcampColor = useMemo(() => {
     switch (bootcamp) {
@@ -53,22 +56,24 @@ const HiringCard = ({
   }, [bootcamp]);
 
   const handleClick = (e, skipCheck, pressedOn) => {
+    console.log("clicked");
     if (
       skipCheck ||
       !["a", "button", "svg", "path"].includes(e.target.localName)
     ) {
-      //   const modal = showModal(HiringDialog, {
-      //     calendly,
-      //     youtubeId,
-      //     name,
-      //     github,
-      //     pdf,
-      //     projectURL,
-      //     bootcamp,
-      //     onCancel: () => {
-      //       modal.hide();
-      //     },
-      //   });
+      console.log("entered");
+      const modal = showModal(HiringDialog, {
+        calendly,
+        youtubeId,
+        name,
+        github,
+        pdf,
+        projectURL,
+        bootcamp,
+        onCancel: () => {
+          modal.hide();
+        },
+      });
     }
   };
 
