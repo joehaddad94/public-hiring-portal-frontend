@@ -84,7 +84,7 @@ const HiringCard = ({
   return (
     <div
       className={`hiring-card-main-container hiring-card-main-container-${bootcamp?.toLowerCase()} ${
-        isBlurred ? "blurred" : ""
+        isBlurred ? "Multi-grid-b" : ""
       }`}
       onMouseOver={(e) => {
         if (!("ontouchstart" in window)) {

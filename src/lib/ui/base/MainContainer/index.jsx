@@ -15,6 +15,7 @@ import "./border.scss";
 import SelectInput from "../SelectInput";
 import HiringCard from "../HiringCard";
 import studentsData from "../../../utils/constants/studentsData.json";
+import PopUp from "../PopUp";
 
 const MainContainer = ({ isFilterBlurred }) => {
   const location = useLocation();
@@ -24,6 +25,7 @@ const MainContainer = ({ isFilterBlurred }) => {
   const [openOverlay, setOpenOverlay] = useState(-1);
   const [transform, setTransform] = useState({ x: 0, y: 0 });
   const [filteredStudents, setFilteredStudents] = useState([]);
+  const [showPopUp, setShowPopUp] = useState(false);
 
   const theme = useTheme();
   const isSmall = useMediaQuery(theme.breakpoints.down("md"));
@@ -44,7 +46,6 @@ const MainContainer = ({ isFilterBlurred }) => {
   }, [bootcamp]);
 
   useEffect(() => {
-    const queryParams = new URLSearchParams(location.search);
     const selectedBootcamp = queryParams.get("bootcamp");
     setBootcamp(selectedBootcamp);
 
@@ -54,9 +55,22 @@ const MainContainer = ({ isFilterBlurred }) => {
     setFilteredStudents(filtered);
   }, [location]);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowPopUp(true);
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handlClosePopUp = () => {
+    setShowPopUp(false);
+  };
+
   return (
     <div className="hiring-portal-wrapper">
       <div className="hiring-portal-container">
+        {showPopUp && <PopUp open={showPopUp} onClose={handlClosePopUp} />}
         <div
           className={`hiring-portal-filters-container ${bootcamp?.toLowerCase()}-container`}
           style={{ width: "100%" }}
@@ -115,7 +129,9 @@ const MainContainer = ({ isFilterBlurred }) => {
               {portalData[bootcamp]?.below_title}
             </Typography>
             <div
-              className={`filters-wrapper ${isFilterBlurred ? "blurred" : ""}`}
+              className={`filters-wrapper ${
+                isFilterBlurred ? "Multi-grid-b" : ""
+              }`}
             >
               <Stack
                 my={2}
