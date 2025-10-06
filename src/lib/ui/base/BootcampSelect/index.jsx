@@ -43,7 +43,7 @@ const BootcampSelect = () => {
 
   const toggleOpen = useCallback(() => {
     setOpen(!open);
-  }, []);
+  }, [open]);
 
   const bootcampColor = useMemo(() => {
     const { palette } = theme;
@@ -57,7 +57,7 @@ const BootcampSelect = () => {
       default:
         return palette.primary.main;
     }
-  }, [bootcamp]);
+  }, [bootcamp, theme]);
 
   return (
     <div className="bootcamp-select">

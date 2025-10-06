@@ -18,7 +18,6 @@ import studentsData from "../../../utils/constants/studentsData.json";
 
 const MainContainer = ({ isFilterBlurred }) => {
   const location = useLocation();
-  const queryParams = new URLSearchParams(location.search);
 
   const [bootcamp, setBootcamp] = useState();
   const [openOverlay, setOpenOverlay] = useState(-1);
@@ -41,7 +40,7 @@ const MainContainer = ({ isFilterBlurred }) => {
       default:
         return palette.primary.main;
     }
-  }, [bootcamp]);
+  }, [bootcamp, theme]);
 
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
@@ -111,7 +110,7 @@ const MainContainer = ({ isFilterBlurred }) => {
               fontSize={isSmall ? (isSM ? 10 : 13) : 18}
               color="#888888"
             >
-              <span style={{ marginRight: "7px" }}>//</span>{" "}
+              <span style={{ marginRight: "7px" }}>{"//"}</span>{" "}
               {portalData[bootcamp]?.below_title}
             </Typography>
             <div
